@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradePro - Options Trading Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>TradePro</h1>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p class="register-link">
+                    Don't have an account? <a href="#" onclick="showRegister()">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>TradePro</h1>
+                </div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Phone Number</label>
+                        <input type="tel" id="regPhone" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <p class="register-link">
+                    Already have an account? <a href="#" onclick="showLogin()">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>TradePro</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" onclick="showSection('dashboard')" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" onclick="showSection('options')" class="nav-item">
+                    <i class="fas fa-layer-group"></i> Option Chain
+                </a>
+                <a href="#" onclick="showSection('portfolio')" class="nav-item">
+                    <i class="fas fa-briefcase"></i> Portfolio
+                </a>
+                <a href="#" onclick="showSection('orders')" class="nav-item">
+                    <i class="fas fa-list"></i> Orders
+                </a>
+                <a href="#" onclick="showSection('charts')" class="nav-item">
+                    <i class="fas fa-chart-area"></i> Charts
+                </a>
+            </div>
+            <div class="nav-user">
+                <span id="userName">John Doe</span>
+                <button onclick="authSystem.logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="section active">
+                <div class="dashboard-header">
+                    <h2>Dashboard</h2>
+                    <div class="market-status">
+                        <span class="status-indicator live"></span>
+                        Market Open
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Portfolio Summary -->
+                    <div class="card portfolio-summary">
+                        <h3>Portfolio Summary</h3>
+                        <div class="summary-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Value</span>
+                                <span class="stat-value">₹2,45,000</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Day P&L</span>
+                                <span class="stat-value positive">+₹5,240</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Available Margin</span>
+                                <span class="stat-value">₹1,85,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Market Overview -->
+                    <div class="card market-overview">
+                        <h3>Market Overview</h3>
+                        <div class="market-indices">
+                            <div class="index-item">
+                                <span class="index-name">NIFTY 50</span>
+                                <span class="index-value">21,550.25</span>
+                                <span class="index-change positive">+125.40 (0.58%)</span>
+                            </div>
+                            <div class="index-item">
+                                <span class="index-name">BANK NIFTY</span>
+                                <span class="index-value">45,280.80</span>
+                                <span class="index-change negative">-85.60 (-0.19%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button onclick="showSection('options')" class="action-btn">
+                                <i class="fas fa-layer-group"></i>
+                                View Options
+                            </button>
+                            <button onclick="showOrderForm()" class="action-btn">
+                                <i class="fas fa-plus"></i>
+                                Place Order
+                            </button>
+                            <button onclick="showSection('portfolio')" class="action-btn">
+                                <i class="fas fa-briefcase"></i>
+                                Portfolio
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Watchlist -->
+                    <div class="card watchlist-card">
+                        <div id="watchlistContainer">
+                            <!-- Watchlist will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Option Chain Section -->
+            <section id="optionsSection" class="section">
+                <div class="options-header">
+                    <h2>Option Chain</h2>
+                    <div class="options-controls">
+                        <select id="symbolSelect" onchange="optionChainManager.fetchOptionChain(this.value)">
+                            <option value="NIFTY">NIFTY</option>
+                            <option value="BANKNIFTY">BANK NIFTY</option>
+                            <option value="RELIANCE">RELIANCE</option>
+                        </select>
+                        <select id="expirySelect">
+                            <option value="2025-01-30">30 Jan 2025</option>
+                            <option value="2025-02-06">06 Feb 2025</option>
+                            <option value="2025-02-13">13 Feb 2025</option>
+                        </select>
+                        <button onclick="optionChainManager.startRealTimeUpdates()" class="btn-secondary">
+                            <i class="fas fa-play"></i> Start Live
+                        </button>
+                    </div>
+                </div>
+
+                <div class="option-chain-container">
+                    <table id="optionTable" class="option-table">
+                        <!-- Option chain data will be rendered here -->
+                    </table>
+                </div>
+            </section>
+
+            <!-- Portfolio Section -->
+            <section id="portfolioSection" class="section">
+                <div class="portfolio-header">
+                    <h2>Portfolio</h2>
+                    <button onclick="showOrderForm()" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Position
+                    </button>
+                </div>
+
+                <div id="positionsContainer">
+                    <!-- Positions will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="ordersSection" class="section">
+                <div class="orders-header">
+                    <h2>Orders</h2>
+                    <button onclick="showOrderForm()" class="btn-primary">
+                        <i class="fas fa-plus"></i> New Order
+                    </button>
+                </div>
+
+                <div id="ordersContainer">
+                    <!-- Orders will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section id="chartsSection" class="section">
+                <div class="charts-header">
+                    <h2>Charts</h2>
+                    <div class="chart-controls">
+                        <select id="chartSymbol" onchange="chartManager.initChart('chartContainer', this.value)">
+                            <option value="NIFTY">NIFTY</option>
+                            <option value="BANKNIFTY">BANK NIFTY</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="chartContainer" class="chart-container">
+                    <!-- Chart will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Place Order</h3>
+                <button onclick="closeOrderForm()" class="modal-close">&times;</button>
+            </div>
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderSymbol">Symbol</label>
+                        <input type="text" id="orderSymbol" value="NIFTY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderType">Type</label>
+                        <select id="orderType" required>
+                            <option value="call">Call</option>
+                            <option value="put">Put</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderStrike">Strike Price</label>
+                        <input type="number" id="orderStrike" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderSide">Side</label>
+                        <select id="orderSide" required>
+                            <option value="buy">Buy</option>
+                            <option value="sell">Sell</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderQuantity">Quantity</label>
+                        <input type="number" id="orderQuantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPrice">Price</label>
+                        <input type="number" id="orderPrice" step="0.05" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeOrderForm()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
